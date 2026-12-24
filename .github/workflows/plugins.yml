@@ -1,0 +1,33 @@
+name: Plugins
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: EpicNicks/N2Engine
+          path: engine
+          sparse-checkout: plugins/include
+      - name: Check the repository
+        if: runner.os == 'Linux'
+        run: python3 scripts/check.py
+      - name: Build every plugin without its SDK
+        shell: bash
+        run: |
+          for plugin in plugins/*/; do
+            name=$(basename "$plugin")
+            cmake -S "$plugin" -B "build/$name" -DCMAKE_BUILD_TYPE=Release -DN2_PLUGIN_INCLUDE_DIR="$PWD/engine/plugins/include"
+            cmake --build "build/$name" --config Release
+          done

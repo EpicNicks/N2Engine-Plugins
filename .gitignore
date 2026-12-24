@@ -1,0 +1,15 @@
+build*/
+engine/
+bin/
+# Never someone else's SDK
+sdk/
+steam_api*
+libsteam_api*
+steam_appid.txt
+*.dll
+*.lib
+*.so
+*.dylib
+*.a
+*.exe
+*.zip

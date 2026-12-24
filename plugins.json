@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "plugins": [
+    {
+      "name": "steamworks",
+      "version": "0.1.0",
+      "description": "Steam achievements and rich presence",
+      "path": "plugins/steamworks",
+      "license": "MIT",
+      "pluginAbi": 1,
+      "platforms": ["windows-x86_64", "linux-x86_64", "macos-arm64", "macos-x86_64"],
+      "needs": "The Steamworks SDK, which you download yourself"
+    }
+  ]
+}
