@@ -10,16 +10,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        # Intel for macOS: the Apple-chip machines (macos-latest) were not to be had for hours on 2026-12-24
+        os: [windows-latest, ubuntu-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # n2plugins.json names commits
       - uses: actions/checkout@v4
         with:
           repository: EpicNicks/N2Engine
           path: engine
-          sparse-checkout: plugins/include
+          sparse-checkout: |
+            plugins/include
+            tools
+            scripts
+            targets
       - name: Check the repository
         if: runner.os == 'Linux'
         run: python3 scripts/check.py
@@ -31,3 +38,14 @@ jobs:
             cmake -S "$plugin" -B "build/$name" -DCMAKE_BUILD_TYPE=Release -DN2_PLUGIN_INCLUDE_DIR="$PWD/engine/plugins/include"
             cmake --build "build/$name" --config Release
           done
+      # As a game would: from this checkout's index, each plugin's latest version, then its build through n2build
+      - name: Add every plugin to a project by its name, and build it
+        shell: bash
+        run: |
+          mkdir -p game/assets && echo '{"name": "Game"}' > game/project.n2proj
+          here=$(node -p "require('url').pathToFileURL('.').href")
+          for plugin in plugins/*/; do
+            node engine/tools/n2build/n2build.mjs plugins add "$(basename "$plugin")" --project game --repository "$here"
+          done
+          node engine/tools/n2build/n2build.mjs plugins list --project game
+          node engine/tools/n2build/n2build.mjs plugins --project game --allow-plugins

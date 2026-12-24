@@ -164,7 +164,7 @@ N2_PLUGIN_ENTRY(steamworks)
     (void)error_capacity;
     info->abi = N2_PLUGIN_ABI;
     info->name = "steamworks";
-    info->version = "0.1.0";
+    info->version = "0.2.0";
     int failed = host->register_function(host->context, "init", Init, nullptr);
     failed |= host->register_function(host->context, "poll", Poll, nullptr);
     failed |= host->register_function(host->context, "unlock", Unlock, nullptr);
