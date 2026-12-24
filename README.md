@@ -6,17 +6,27 @@ Native plugins for [N2Engine](https://github.com/EpicNicks/N2Engine) that any ga
 |---|---|---|
 | [steamworks](plugins/steamworks) | Steam achievements and rich presence | The Steamworks SDK |
 
-`plugins.json` holds the same list for tools.
+`n2plugins.json` holds the same list for `n2build`, with the commit of each version.
 
 ## Using one
 
-Copy its folder to your project's `plugins/<name>/`, list it under `build.plugins` in `project.n2proj`, and build with `--allow-plugins`. Each plugin's README has the rest. How plugins work: [`docs/scripting-lua.html#native-plugins`](https://github.com/EpicNicks/N2Engine/blob/master/docs/scripting-lua.html) in the engine. An `n2build plugins add` command is planned in [N2Engine#614](https://github.com/EpicNicks/N2Engine/issues/614).
+From the engine's folder:
+
+```sh
+node tools/n2build/n2build.mjs plugins list --available --project <your game>
+node tools/n2build/n2build.mjs plugins add steamworks --project <your game>
+```
+
+This copies the plugin's latest version into the game's `plugins/<name>/`, lists it in `project.n2proj` and records the commit and every file's hash. It builds nothing: the game's build does that, with `--allow-plugins`. If your engine says that no plugin repository is set, add `--repository https://github.com/EpicNicks/N2Engine-Plugins.git`.
+
+Each plugin's README has the rest. How plugins work: [`docs/scripting-lua.html#native-plugins`](https://github.com/EpicNicks/N2Engine/blob/master/docs/scripting-lua.html) in the engine.
 
 **A plugin is native code with your game's full rights.** Read it before you build it.
 
 ## Adding one
 
-- A folder `plugins/<name>/` with `CMakeLists.txt`, sources, a README and an entry in `plugins.json`.
+- A folder `plugins/<name>/` with `CMakeLists.txt`, sources, a README, an `n2plugin.json` (`name`, `version`, `licence`, `abi`, `platforms`) and an entry in `n2plugins.json`.
+- **A version is a commit, and never changes.** Commit the plugin with its new `version` first. Then, in a second commit, add that version with the first commit's full hash to `n2plugins.json` and make it `latest`. Merge the pull request with a merge commit: squashing or rebasing makes other commits, and `scripts/check.py` then refuses the index.
 - **Only files you may publish.** No SDK headers, libraries or DLLs of someone else's, unless their licence allows it in a public repository. A wrapper takes the path of the developer's own copy.
 - It builds without the SDK, as a stub that answers "not available". CI builds that stub.
 - No binaries. `scripts/check.py` refuses them.

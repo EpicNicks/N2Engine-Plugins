@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "plugins": {
+    "steamworks": {
+      "folder": "plugins/steamworks",
+      "latest": "0.2.0",
+      "versions": {
+        "0.2.0": "45587ff238902ff2208bfedb4d260bbc8a354a27"
+      },
+      "platforms": ["windows", "linux", "macos"],
+      "licence": "MIT",
+      "description": "Steam achievements and rich presence (needs your own copy of the Steamworks SDK)"
+    }
+  }
+}
