@@ -23,7 +23,9 @@ jobs:
           path: engine
           sparse-checkout: |
             plugins/include
-            tools/n2build
+            tools
+            scripts
+            targets
       - name: Check the repository
         if: runner.os == 'Linux'
         run: python3 scripts/check.py
