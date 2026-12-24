@@ -4,7 +4,7 @@ Steam achievements and rich presence for an N2Engine game, through the Steamwork
 
 This is an unofficial wrapper. It is not made, endorsed or supported by Valve. Steam and Steamworks are Valve's trademarks.
 
-**State: 0.1.0, early.** The stub is tested in the N2Engine player on Windows. The Steam calls have been compiled and run only against a small stand-in for the SDK, not the real one, and never on Linux or macOS.
+**State: 0.1.0, early.** Tested on Windows with SDK 1.65 and Valve's sample game Spacewar: start-up, achievements (unlock, read, clear) and setting rich presence. Not tried yet: the overlay, the restart through Steam (`"restarting"`), a packaged game, and the Steam calls on Linux or macOS, where only the stub has been built.
 
 ## You bring the SDK
 
