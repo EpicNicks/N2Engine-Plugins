@@ -4,7 +4,10 @@ Native plugins for [N2Engine](https://github.com/EpicNicks/N2Engine) that any ga
 
 | Plugin | What it does | You also need |
 |---|---|---|
+| [admob](plugins/admob) | Full-screen ads on Android, with the consent form | An AdMob account; Google's test ids work without one |
+| [safe-area](plugins/safe-area) | How much of an Android phone's screen the camera and the bars cover | |
 | [steamworks](plugins/steamworks) | Steam achievements and rich presence | The Steamworks SDK |
+| [store](plugins/store) | One product on Google Play that is bought once and kept | An app in the Play Console |
 
 `n2plugins.json` holds the same list for `n2build`, with the commit of each version.
 

@@ -1,0 +1,15 @@
+{
+  "name": "store",
+  "version": "0.1.0",
+  "licence": "MIT",
+  "abi": 1,
+  "platforms": ["android"],
+  "settings": {
+    "product": { "description": "The id of the one-time product in the Play Console, such as remove_ads" }
+  },
+  "android": {
+    "dependencies": ["com.android.billingclient:billing:9.2.1"],
+    "javaDirs": ["android/java"],
+    "namespace": "com.n2engine.plugin.store"
+  }
+}
