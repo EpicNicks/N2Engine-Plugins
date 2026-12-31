@@ -1,6 +1,26 @@
 {
   "format": 1,
   "plugins": {
+    "admob": {
+      "folder": "plugins/admob",
+      "latest": "0.1.0",
+      "versions": {
+        "0.1.0": "43b4232682455f5b4106b799875a43f7ddccfe1b"
+      },
+      "platforms": ["android"],
+      "licence": "MIT",
+      "description": "Full-screen ads on Android, with the consent form (needs an AdMob account; Google's test ids work without one)"
+    },
+    "safe-area": {
+      "folder": "plugins/safe-area",
+      "latest": "0.1.0",
+      "versions": {
+        "0.1.0": "43b4232682455f5b4106b799875a43f7ddccfe1b"
+      },
+      "platforms": ["android"],
+      "licence": "MIT",
+      "description": "How much of an Android phone's screen the camera and the bars cover"
+    },
     "steamworks": {
       "folder": "plugins/steamworks",
       "latest": "0.2.0",
@@ -10,6 +30,16 @@
       "platforms": ["windows", "linux", "macos"],
       "licence": "MIT",
       "description": "Steam achievements and rich presence (needs your own copy of the Steamworks SDK)"
+    },
+    "store": {
+      "folder": "plugins/store",
+      "latest": "0.1.0",
+      "versions": {
+        "0.1.0": "43b4232682455f5b4106b799875a43f7ddccfe1b"
+      },
+      "platforms": ["android"],
+      "licence": "MIT",
+      "description": "One product on Google Play that is bought once and kept (needs an app in the Play Console)"
     }
   }
 }
