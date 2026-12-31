@@ -11,6 +11,16 @@
       "licence": "MIT",
       "description": "Full-screen ads on Android, with the consent form (needs an AdMob account; Google's test ids work without one)"
     },
+    "keep-awake": {
+      "folder": "plugins/keep-awake",
+      "latest": "0.1.0",
+      "versions": {
+        "0.1.0": "9fa3ce9f579a3de7b4a0293360f3f0bd8c57092b"
+      },
+      "platforms": ["android"],
+      "licence": "MIT",
+      "description": "An Android phone's screen stays on while the game asks for it"
+    },
     "safe-area": {
       "folder": "plugins/safe-area",
       "latest": "0.1.0",
