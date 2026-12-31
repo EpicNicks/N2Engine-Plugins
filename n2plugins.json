@@ -11,6 +11,16 @@
       "licence": "MIT",
       "description": "Full-screen ads on Android, with the consent form (needs an AdMob account; Google's test ids work without one)"
     },
+    "game-center": {
+      "folder": "plugins/game-center",
+      "latest": "0.1.0",
+      "versions": {
+        "0.1.0": "e63bdb74b1f0c4cdc283a03a05d7f07c7b4a1ac2"
+      },
+      "platforms": ["ios"],
+      "licence": "MIT",
+      "description": "Achievements of Apple's Game Center on iOS (needs an app in App Store Connect; never run yet)"
+    },
     "keep-awake": {
       "folder": "plugins/keep-awake",
       "latest": "0.1.0",
@@ -20,6 +30,16 @@
       "platforms": ["android"],
       "licence": "MIT",
       "description": "An Android phone's screen stays on while the game asks for it"
+    },
+    "play-games": {
+      "folder": "plugins/play-games",
+      "latest": "0.1.0",
+      "versions": {
+        "0.1.0": "e63bdb74b1f0c4cdc283a03a05d7f07c7b4a1ac2"
+      },
+      "platforms": ["android"],
+      "licence": "MIT",
+      "description": "Achievements of Google Play Games on Android (needs a game in the Play Console)"
     },
     "safe-area": {
       "folder": "plugins/safe-area",
