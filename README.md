@@ -5,8 +5,10 @@ Native plugins for [N2Engine](https://github.com/EpicNicks/N2Engine) that any ga
 | Plugin | What it does | You also need |
 |---|---|---|
 | [admob](plugins/admob) | Full-screen ads on Android, with the consent form | An AdMob account; Google's test ids work without one |
+| [game-center](plugins/game-center) | Achievements of Apple's Game Center on iOS. Never run yet | An app in App Store Connect |
 | [keep-awake](plugins/keep-awake) | An Android phone's screen stays on while the game asks for it | |
-| [safe-area](plugins/safe-area) | How much of an Android phone's screen the camera and the bars cover | |
+| [play-games](plugins/play-games) | Achievements of Google Play Games on Android | A game in the Play Console |
+| [safe-area](plugins/safe-area) | How much of an Android phone's screen the camera and the bars cover. Newer engines can tell a script themselves | |
 | [steamworks](plugins/steamworks) | Steam achievements and rich presence | The Steamworks SDK |
 | [store](plugins/store) | One product on Google Play that is bought once and kept | An app in the Play Console |
 

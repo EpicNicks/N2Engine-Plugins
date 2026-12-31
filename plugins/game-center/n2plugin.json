@@ -1,0 +1,10 @@
+{
+  "name": "game-center",
+  "version": "0.1.0",
+  "licence": "MIT",
+  "abi": 1,
+  "platforms": ["ios"],
+  "ios": {
+    "systemFrameworks": ["GameKit"]
+  }
+}

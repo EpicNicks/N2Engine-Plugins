@@ -1,6 +1,6 @@
 # safe-area
 
-How much of the screen's edges a phone's camera cut-out and system bars cover, for an N2Engine game on Android. The engine knows it (`IPlatformHost::Insets`), but scripts can't ask it yet; once they can, this plugin is not needed.
+How much of the screen's edges a phone's camera cut-out and system bars cover, for an N2Engine game on Android. **Not needed with an engine from 2026-12-31 on**: there `Application.GetSafeAreaInsets()` and a script's `OnSafeAreaChanged` tell the same.
 
 **State: 0.1.0, early.** Android only. Before Android 9 every edge is 0.
 
