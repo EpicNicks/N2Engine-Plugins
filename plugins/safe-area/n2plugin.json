@@ -1,0 +1,11 @@
+{
+  "name": "safe-area",
+  "version": "0.1.0",
+  "licence": "MIT",
+  "abi": 1,
+  "platforms": ["android"],
+  "android": {
+    "javaDirs": ["android/java"],
+    "namespace": "com.n2engine.plugin.safe_area"
+  }
+}

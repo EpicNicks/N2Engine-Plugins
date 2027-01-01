@@ -38,6 +38,18 @@ jobs:
             cmake -S "$plugin" -B "build/$name" -DCMAKE_BUILD_TYPE=Release -DN2_PLUGIN_INCLUDE_DIR="$PWD/engine/plugins/include"
             cmake --build "build/$name" --config Release
           done
+      # Against Apple's own SDK, unsigned: whether it compiles and links, not whether it works
+      - name: Build the iOS plugins for a device and for the simulator
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          for plugin in $(node -p "const p = require('./n2plugins.json').plugins; Object.keys(p).filter((n) => p[n].platforms.includes('ios')).join(' ')"); do
+            for sdk in iphoneos iphonesimulator; do
+              cmake -S "plugins/$plugin" -B "build/$plugin-$sdk" -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=$sdk -DCMAKE_OSX_ARCHITECTURES=arm64 \
+                -DCMAKE_OSX_DEPLOYMENT_TARGET=16.3 -DCMAKE_BUILD_TYPE=Release -DN2_PLUGIN_INCLUDE_DIR="$PWD/engine/plugins/include"
+              cmake --build "build/$plugin-$sdk"
+            done
+          done
       # As a game would: from this checkout's index, each plugin's latest version, then its build through n2build
       - name: Add every plugin to a project by its name, and build it
         shell: bash

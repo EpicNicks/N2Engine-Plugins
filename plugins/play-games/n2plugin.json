@@ -1,0 +1,16 @@
+{
+  "name": "play-games",
+  "version": "0.1.0",
+  "licence": "MIT",
+  "abi": 1,
+  "platforms": ["android"],
+  "settings": {
+    "projectId": { "description": "The Play Games Services project id: the number under the game's name on the Configuration page of the Play Console" }
+  },
+  "android": {
+    "dependencies": ["com.google.android.gms:play-services-games-v2:22.1.0"],
+    "javaDirs": ["android/java"],
+    "manifest": "android/AndroidManifest.xml",
+    "namespace": "com.n2engine.plugin.play_games"
+  }
+}
